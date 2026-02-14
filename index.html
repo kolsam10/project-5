@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentence Algorithm</title>
+</head>
+<body>
+
+<h2>Sentence Analyzer</h2>
+
+<label>Enter a sentence ending with a point (.) :</label><br><br>
+<input type="text" id="sentence" size="50">
+<br><br>
+
+<button onclick="analyzeSentence()">Analyze</button>
+
+<h3>Results:</h3>
+<p id="length"></p>
+<p id="words"></p>
+<p id="vowels"></p>
+
+<script>
+function analyzeSentence() {
+
+    var sentence = document.getElementById("sentence").value;
+
+    var length = 0;
+    var words = 0;
+    var vowels = 0;
+
+    var i = 0;
+    var ch;
+
+    // read character by character
+    while (i < sentence.length) {
+
+        ch = sentence[i];
+        length++;
+
+        if (ch === ' ') {
+            words++;
+        }
+
+        if ("aeiouAEIOU".includes(ch)) {
+            vowels++;
+        }
+
+        if (ch === '.') {
+            break;
+        }
+
+        i++;
+    }
+
+    words = words + 1;
+
+    document.getElementById("length").innerHTML = "Length: " + length;
+    document.getElementById("words").innerHTML = "Words: " + words;
+    document.getElementById("vowels").innerHTML = "Vowels: " + vowels;
+}
+</script>
+
+</body>
+</html>
